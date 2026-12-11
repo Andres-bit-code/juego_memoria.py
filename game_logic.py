@@ -1,69 +1,80 @@
-def validar_cartas(cartas, descubiertas, parejas_encontradas):
 
-    if len(descubiertas) != 2:
+import random
+
+
+# CREAR TABLERO
+def crear_tablero(nivel):
+
+    simbolos = [
+        "1", "A", "+", "2", "B",
+        "-", "3", "C", "*", "4",
+        "D", "/", "5", "E", "%",
+        "6", "F", "#", "7", "G"
+    ]
+
+    if nivel == 1:
+        cantidad = 6
+
+    elif nivel == 2:
+        cantidad = 8
+
+    else:
+        cantidad = 10
+
+    cartas = simbolos[:cantidad] * 2
+
+    random.shuffle(cartas)
+
+    return cartas
+
+
+# VALIDAR CARTAS
+def validar_cartas(posicion1, posicion2, tablero, descubiertas):
+
+    if posicion1 < 0 or posicion1 >= len(tablero):
         return False
 
-    carta1 = descubiertas[0]
-    carta2 = descubiertas[1]
-
-    if carta1 == carta2:
+    if posicion2 < 0 or posicion2 >= len(tablero):
         return False
 
-    if carta1 in parejas_encontradas:
+    if posicion1 == posicion2:
         return False
 
-    if carta2 in parejas_encontradas:
+    if descubiertas[posicion1] or descubiertas[posicion2]:
         return False
 
     return True
 
 
-# Funcion para comprobar si se encontro una pareja
-def comprobar_pareja(cartas, descubiertas):
+# COMPROBAR PAREJA
+def comprobar_pareja(posicion1, posicion2, tablero):
 
-    if cartas[descubiertas[0]] == cartas[descubiertas[1]]:
+    if tablero[posicion1] == tablero[posicion2]:
         return True
+
     else:
         return False
 
 
-# Funcion para comprobar si termino la partida
-def comprobar_fin_partida(cartas, parejas_encontradas):
+# COMPROBAR FIN DE PARTIDA
+def comprobar_fin_partida(descubiertas):
 
-    if len(parejas_encontradas) == len(cartas):
-        return True
+    for carta in descubiertas:
+
+        if carta == False:
+            return False
+
+    return True
+
+
+# DETERMINAR RESULTADO
+def determinar_resultado(puntos):
+
+    if puntos[0] > puntos[1]:
+        return "Jugador 1"
+
+    elif puntos[1] > puntos[0]:
+        return "Jugador 2"
+
     else:
-        return False
-
-# Funcion para determinar el resultado de la partida
-def determinar_resultado(puntaje_jugador1, puntaje_jugador2, tiempo_restante, partida_terminada):
-
-    if tiempo_restante <= 0 and not partida_terminada:
-        return "derrota"
-
-    if not partida_terminada:
-        return "continua"
-
-    if puntaje_jugador1 > puntaje_jugador2:
-        return "gana_jugador1"
-
-    if puntaje_jugador2 > puntaje_jugador1:
-        return "gana_jugador2"
-
-    return "empate"
-
-# Prueba de funcionamiento
-
-cartas = ["A", "B", "A", "B"]
-descubiertas = [0, 2]
-parejas_encontradas = []
-
-print("Validar cartas:", validar_cartas(cartas, descubiertas, parejas_encontradas))
-
-print("Comprobar pareja:", comprobar_pareja(cartas, descubiertas))
-
-parejas_encontradas = [0, 2]
-
-print("Partida terminada:", comprobar_fin_partida(cartas, parejas_encontradas))
-
-print("Resultado:", determinar_resultado(2, 1, 20, True))
+        return "Empate"

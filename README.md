@@ -1,25 +1,28 @@
 # Juego de Memoria
+
 ## Descripción del proyecto
-El Juego de Memoria es un programa desarrollado en Python utilizando la biblioteca Pygame.
-El proyecto permite que dos jugadores participen en una misma computadora, buscando parejas de cartas iguales.
-El juego cuenta con tres niveles de dificultad. Cada nivel aumenta la cantidad de cartas y presenta un tiempo límite para completar la partida.
+El Juego de Memoria es un programa desarrollado en Python utilizando la biblioteca Pygame. Permite que dos jugadores participen por turnos buscando parejas de cartas iguales a través de tres niveles de dificultad, cada uno con distinta cantidad de cartas y tiempo límite, además de contar con validaciones de entrada y manejo de errores.
+
 ## Objetivo
-Desarrollar un juego de memoria que permita practicar la lógica de programación mediante condiciones, funciones, variables y estructuras de decisión.
+Desarrollar un juego de memoria que permita practicar la lógica de programación mediante funciones, condiciones, variables, estructuras de decisión, validación de datos y manejo de excepciones.
+
 ## Características
-- Modo local para dos jugadores.
-- Menú principal.
-- Sección de opciones e instrucciones.
-- Tres niveles de dificultad.
-- Sistema de puntos para cada jugador.
-- Control del tiempo.
-- Desbloqueo progresivo de niveles.
-- Pantallas de victoria y derrota.
+- Modo local para dos jugadores por turnos.
+- Menú principal y control de salida seguro.
+- Tres niveles de dificultad (con distintos tableros y tiempos límite).
+- Sistema de puntuación por jugador y determinación del ganador o empate.
+- Temporizador por nivel y avance progresivo de niveles.
+- Validación de entradas, control de jugadas inválidas y manejo de excepciones (`try/except`).
+
 ## Tecnologías utilizadas
-- Python.
-- Pygame.
-- RAPTOR.
-- Visual Studio Code.
+- Python 3
+- Pygame
+- RAPTOR
+- Visual Studio Code
+- Git / GitHub
+
 ## Estructura del proyecto
+```text
 ProyectoJuego/
 - juego.py
 - game_logic.py
@@ -29,17 +32,3 @@ ProyectoJuego/
   - DF1_Menu.rap
   - DF2_Validacion.rap
   - DF3_FinPartida.rap
-## Cómo ejecutar el proyecto
-1. Instalar Python.
-2. Instalar Pygame utilizando el siguiente comando:
-   python -m pip install pygame
-3. Abrir la carpeta del proyecto en Visual Studio Code.
-4. Ejecutar el archivo juego.py.
-## Funcionamiento
-Los dos jugadores participan por turnos. Cada uno selecciona dos cartas intentando encontrar una pareja igual.
-Cuando un jugador encuentra una pareja, obtiene un punto y conserva su turno. Si las cartas son diferentes, se ocultan y el turno pasa al otro jugador.
-El objetivo es encontrar todas las parejas antes de que termine el tiempo.
-## Autores
-Proyecto desarrollado por los integrantes del grupo de trabajo.
-## Licencia
-Consultar el archivo LICENSE para conocer las condiciones de uso del proyecto.
